@@ -10,8 +10,8 @@ jobs:
   build-and-send:
     runs-on: ubuntu-latest
     env:
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_BOT_TOKEN: 8016177167:AAG0nkw9a5BvGDDzq9GiDXZ5fWi_c5obOpU
+      TELEGRAM_CHAT_ID: 1352458966
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -70,8 +70,8 @@ jobs:
       - name: Send Bcore Debug AAR to Telegram and Pin
         if: steps.aar_paths.outputs.debug_aar_path != ''
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: 8016177167:AAG0nkw9a5BvGDDzq9GiDXZ5fWi_c5obOpU
+          TELEGRAM_CHAT_ID: 1352458966
         run: |
           COMMIT_MSG=$(git log -1 --pretty=%B)
           RESPONSE=$(curl -s -F document=@"${{ steps.aar_paths.outputs.debug_aar_path }}" \
@@ -88,8 +88,8 @@ jobs:
       - name: Send Bcore Release AAR to Telegram and Pin
         if: steps.aar_paths.outputs.release_aar_path != ''
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: 8016177167:AAG0nkw9a5BvGDDzq9GiDXZ5fWi_c5obOpU
+          TELEGRAM_CHAT_ID: 1352458966
         run: |
           COMMIT_MSG=$(git log -1 --pretty=%B)
           RESPONSE=$(curl -s -F document=@"${{ steps.aar_paths.outputs.release_aar_path }}" \
@@ -113,8 +113,8 @@ jobs:
           
       - name: Send ALL Debug APKs to Telegram and Pin
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: 8016177167:AAG0nkw9a5BvGDDzq9GiDXZ5fWi_c5obOpU
+          TELEGRAM_CHAT_ID: 1352458966
         run: |
           COMMIT_MSG=$(git log -1 --pretty=%B)
           for APK in ./app/build/outputs/apk/debug/*.apk; do
@@ -132,8 +132,8 @@ jobs:
 
       - name: Send ALL Release APKs to Telegram and Pin
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: 8016177167:AAG0nkw9a5BvGDDzq9GiDXZ5fWi_c5obOpU
+          TELEGRAM_CHAT_ID: 1352458966
         run: |
           COMMIT_MSG=$(git log -1 --pretty=%B)
           for APK in ./app/build/outputs/apk/release/*.apk; do
